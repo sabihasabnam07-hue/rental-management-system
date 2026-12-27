@@ -3,6 +3,7 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
+import connectDB from "./config/db.js";
 import { errorHandler, notFound } from "./middlewares/error.middleware.js";
 import { apiLimiter } from "./middlewares/rateLimit.middleware.js";
 import authRoutes from "./routes/auth.routes.js";
@@ -21,6 +22,13 @@ app.use(cors({ origin: origins }));
 app.use(express.json({ limit: "1mb" }));
 if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 app.use("/api", apiLimiter);
+// Serverless functions import this app directly (server.js is not used), so ensure
+// MongoDB is connected before any database-dependent route runs. The promise is
+// cached in db.js, so warm invocations and concurrent requests share one connection.
+app.use("/api", async (req, res, next) => {
+  await connectDB();
+  next();
+});
 
 app.get("/", (req, res) => res.json({ success: true, message: "Rental Management API is running" }));
 app.use("/api/auth", authRoutes);
