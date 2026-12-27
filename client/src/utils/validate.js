@@ -5,10 +5,14 @@ const need = (errors, values, fields) =>
 
 export function validateAuth(v, isRegister) {
   const e = {};
-  need(e, v, { email: "Email", password: "Password", ...(isRegister && { name: "Name" }) });
+  const confirm = isRegister && v.confirmPassword !== undefined;
+  need(e, v, { email: "Email", password: "Password", ...(isRegister && { name: "Name" }), ...(confirm && { confirmPassword: "Confirm password" }) });
   if (!e.email && !emailOk(v.email)) e.email = "Enter a valid email";
   if (isRegister && !e.name && v.name.trim().length < 3) e.name = "Name must be at least 3 characters";
   if (isRegister && !e.password && v.password.length < 8) e.password = "Password must be at least 8 characters";
+  if (isRegister && !e.password && v.password.length > 72) e.password = "Password must be at most 72 characters";
+  if (confirm && !e.confirmPassword && !e.password && v.confirmPassword !== v.password)
+    e.confirmPassword = "Passwords do not match";
   return e;
 }
 

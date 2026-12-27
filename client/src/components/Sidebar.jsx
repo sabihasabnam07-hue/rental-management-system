@@ -1,7 +1,6 @@
-// Navigation. Fixed on large screens, slides in on small ones.
+// Admin dashboard navigation. Fixed on large screens, slides in on small ones.
 import { Building2, CalendarCheck, LayoutDashboard, ShieldCheck, UserRound, Users, X } from "lucide-react";
 import { NavLink } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth";
 
 const LINKS = [
   ["/dashboard", "Dashboard", LayoutDashboard],
@@ -9,11 +8,10 @@ const LINKS = [
   ["/tenants", "Tenants", Users],
   ["/bookings", "Bookings", CalendarCheck],
   ["/profile", "Profile", UserRound],
+  ["/users", "Accounts", ShieldCheck],
 ];
 
 export default function Sidebar({ open, onClose }) {
-  const { user } = useAuth();
-  const links = user.role === "admin" ? [...LINKS, ["/users", "Accounts", ShieldCheck]] : LINKS;
   return (
     <>
       {open && <button aria-label="Close menu" onClick={onClose} className="fixed inset-0 z-20 bg-navy/50 lg:hidden" />}
@@ -23,7 +21,7 @@ export default function Sidebar({ open, onClose }) {
           <button aria-label="Close menu" onClick={onClose} className="lg:hidden"><X className="h-5 w-5" /></button>
         </div>
         <nav className="space-y-1">
-          {links.map(([to, label, Icon]) => (
+          {LINKS.map(([to, label, Icon]) => (
             <NavLink key={to} to={to} onClick={onClose}
               className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? "bg-brand text-white" : "hover:bg-navy-light"}`}>
               <Icon className="h-4 w-4" /> {label}

@@ -1,7 +1,7 @@
 // Every page address in the app.
 import { Route, Routes } from "react-router-dom";
 import ProtectedRoute, { GuestRoute } from "../components/ProtectedRoute";
-import DashboardLayout from "../layouts/DashboardLayout";
+import AppLayout from "../layouts/AppLayout";
 import PublicLayout from "../layouts/PublicLayout";
 import AddBookingPage from "../pages/AddBookingPage";
 import AddPropertyPage from "../pages/AddPropertyPage";
@@ -21,6 +21,7 @@ import PropertyDetailsPage from "../pages/PropertyDetailsPage";
 import RegisterPage from "../pages/RegisterPage";
 import TenantDetailsPage from "../pages/TenantDetailsPage";
 import TenantsPage from "../pages/TenantsPage";
+import UserHomePage from "../pages/UserHomePage";
 import UsersPage from "../pages/UsersPage";
 
 export default function AppRoutes() {
@@ -36,8 +37,13 @@ export default function AppRoutes() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route element={<DashboardLayout />}>
-          <Route path="dashboard" element={<DashboardPage />} />
+        <Route element={<AppLayout />}>
+          <Route element={<ProtectedRoute roles={["user"]} />}>
+            <Route path="home" element={<UserHomePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={["admin"]} />}>
+            <Route path="dashboard" element={<DashboardPage />} />
+          </Route>
           <Route path="properties" element={<PropertiesPage />} />
           <Route path="properties/new" element={<AddPropertyPage />} />
           <Route path="properties/:id" element={<PropertyDetailsPage />} />

@@ -20,8 +20,11 @@ export default function HomePage() {
           <div className="pb-14">
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">Know which homes are free, rented or waiting.</h1>
             <p className="mt-4 max-w-md text-slate-300">RentNest keeps your properties, tenants and rental bookings together, so the answer is one glance away.</p>
-            <ReusableButton to={user ? "/dashboard" : "/register"} className="mt-7 !px-6 !py-3">
-              {user ? "Open dashboard" : "Create an account"}
+            <ReusableButton
+              to={user ? (user.role === "admin" ? "/dashboard" : "/home") : "/register"}
+              className="mt-7 !px-6 !py-3"
+            >
+              {user ? (user.role === "admin" ? "Open dashboard" : "Open home") : "Create an account"}
             </ReusableButton>
           </div>
           <div aria-hidden="true" className="mx-auto grid w-full max-w-xs grid-cols-4 gap-3 rounded-t-3xl bg-navy-light p-6 pb-0">
